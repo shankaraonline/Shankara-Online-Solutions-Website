@@ -1,203 +1,166 @@
 "use client";
 
 import React from "react";
-import { VerticalsCanvas } from "./VerticalsCanvas";
+import Link from "next/link";
+import Image from "next/image";
+import dynamic from "next/dynamic";
+import { ArrowRight, ExternalLink, Sparkles } from "lucide-react";
 
-interface VerticalItem {
-  id: string;
-  title: string;
-  description: string;
-  buttonText: string;
-  buttonLink: string;
-  renderVisual: () => React.ReactNode;
-}
-
-const verticals: VerticalItem[] = [
-  {
-    id: "services",
-    title: "Services",
-    description:
-      "Full-stack digital marketing, designing and consulting services curated to help you grown your business online.",
-    buttonText: "KNOW MORE",
-    buttonLink: "#services",
-    renderVisual: () => (
-      <div className="h-16 flex items-center justify-center">
-        <svg
-          viewBox="0 0 100 100"
-          className="w-20 h-20 text-[#00bcd4]"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="3.5"
-        >
-          {/* Megaphone body */}
-          <path
-            d="M25 42 L55 28 L55 68 L25 54 Z"
-            fill="#e0f7fa"
-            stroke="#00bcd4"
-            strokeWidth="3.5"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M55 35 Q68 35 68 48 Q68 61 55 61"
-            stroke="#00bcd4"
-            strokeWidth="3.5"
-          />
-          <path
-            d="M25 42 L16 42 C14 42 12 44 12 46 L12 50 C12 52 14 54 16 54 L25 54"
-            fill="#b2ebf2"
-            stroke="#00bcd4"
-            strokeWidth="3"
-          />
-          <path
-            d="M28 54 L22 72 L32 72 L34 54"
-            fill="#b2ebf2"
-            stroke="#00bcd4"
-            strokeWidth="3"
-          />
-          {/* Sound / Marketing Tags */}
-          <circle cx="78" cy="30" r="5" stroke="#00bcd4" strokeWidth="2.5" fill="#e0f7fa" />
-          <path d="M72 48 L84 48 M78 42 L78 54" stroke="#00bcd4" strokeWidth="2.5" />
-          <rect x="74" cy="62" width="10" height="10" rx="2" stroke="#00bcd4" strokeWidth="2.5" />
-        </svg>
-      </div>
-    ),
-  },
-  {
-    id: "ecommerce",
-    title: "E-Commerce",
-    description:
-      "Plug-and-play e-commerce platform that helps you get up and running with your online store in less than 10 minutes.",
-    buttonText: "TRY IT FOR FREE!",
-    buttonLink: "#ecommerce",
-    renderVisual: () => (
-      <div className="h-16 flex items-center justify-center">
-        <div className="flex items-center text-3xl font-black tracking-tight">
-          <span className="text-[#f97316] text-4xl leading-none mr-0.5 font-sans font-black">
-            z
-          </span>
-          <span className="text-[#334155] font-extrabold tracking-tight">
-            ensos
-          </span>
-        </div>
-      </div>
-    ),
-  },
-  {
-    id: "talkshow",
-    title: "Digital Talk Show",
-    description:
-      "A media and personal branding vertical helping individuals and organizations build visibility, authority, and trust.",
-    buttonText: "WATCH ON YOUTUBE",
-    buttonLink: "https://youtube.com",
-    renderVisual: () => (
-      <div className="h-16 flex flex-col items-center justify-center">
-        <span className="text-xl font-black tracking-tight text-[#4a0e78] uppercase leading-none">
-          CONNECT
-        </span>
-        <div className="border-2 border-[#4a0e78] px-2 py-0.5 mt-1 flex items-center gap-1">
-          <span className="text-[11px] font-extrabold tracking-wider text-[#4a0e78]">
-            INSIDE
-          </span>
-          <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 text-[#4a0e78] fill-current">
-            <path d="M12 20L6 14H10V4H14V14H18L12 20Z" />
-          </svg>
-          <span className="text-[11px] font-extrabold tracking-wider text-[#4a0e78]">
-            OUT
-          </span>
-        </div>
-      </div>
-    ),
-  },
-  {
-    id: "event",
-    title: "Event Management",
-    description:
-      "A collaborated initiative for brand activation, advertising, and sports events marketing solutions.",
-    buttonText: "KNOW MORE",
-    buttonLink: "#events",
-    renderVisual: () => (
-      <div className="h-16 flex items-center justify-center gap-2">
-        {/* Interlocking S mark */}
-        <div className="w-9 h-9 flex items-center justify-center">
-          <svg viewBox="0 0 100 100" className="w-9 h-9 fill-none">
-            <path
-              d="M30 25 C15 25 15 50 50 50 C85 50 85 75 70 75 C55 75 50 65 50 65"
-              stroke="#22c55e"
-              strokeWidth="16"
-              strokeLinecap="round"
-            />
-            <path
-              d="M70 25 C85 25 85 50 50 50 C15 50 15 75 30 75"
-              stroke="#15803d"
-              strokeWidth="12"
-              strokeLinecap="round"
-            />
-          </svg>
-        </div>
-        <div className="flex flex-col items-start leading-tight">
-          <span className="text-base font-black text-[#1e293b] tracking-tight">
-            Sportnode
-          </span>
-          <span className="text-[9px] font-black tracking-widest text-[#1e293b] uppercase">
-            = EVENTS =
-          </span>
-        </div>
-      </div>
-    ),
-  },
-];
+// Client-only dynamic imports for Three.js WebGL canvases to ensure fast and error-free SSR/prerendering
+const VerticalsCanvas = dynamic(
+  () => import("./VerticalsCanvas").then((mod) => mod.VerticalsCanvas),
+  { ssr: false }
+);
 
 export const BusinessVerticals: React.FC = () => {
   return (
-    <section className="relative w-full py-20 lg:py-28 bg-[#eef1f6] overflow-hidden">
-      {/* Dynamic 3D ambient particle canvas */}
+    <section className="relative w-full py-20 lg:py-28 bg-[#F8F7FA] overflow-hidden">
+      {/* 3D Ambient Constellation Canvas with Dynamic Nodes & Crystals */}
       <VerticalsCanvas />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6">
-        
-        {/* Section Heading */}
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#2B005E] tracking-tight">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8">
+        {/* Section Header */}
+        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-100/80 text-[#6B21A8] text-xs font-black uppercase tracking-widest mb-3 shadow-sm border border-purple-200/50">
+            <Sparkles className="w-3.5 h-3.5 text-purple-600" />
+            What We Do
+          </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#2B005E] tracking-tight">
             Our Business Verticals
           </h2>
-          <div className="w-24 h-1.5 bg-[#2B005E] rounded-full mx-auto mt-3" />
+          <p className="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
+            Explore our integrated ecosystems across specialized platforms, full-stack agency services, and media initiatives.
+          </p>
         </div>
 
-        {/* 4 Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
-          {verticals.map((item) => (
-            <div
-              key={item.id}
-              className="bg-white rounded-[28px] p-8 sm:p-9 shadow-lg hover:shadow-2xl hover:-translate-y-2.5 transition-all duration-300 flex flex-col justify-between items-center text-center border border-slate-100/80 group"
-            >
-              <div className="w-full flex flex-col items-center">
-                {/* Brand / Visual Header */}
-                <div className="w-full mb-5 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-                  {item.renderVisual()}
-                </div>
+        {/* Asymmetrical Bento Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          {/* Card 1: Core Agency (Span 2) */}
+          <div className="md:col-span-2 bg-[#2B005E] text-white rounded-3xl p-8 sm:p-10 flex flex-col justify-between shadow-xl relative overflow-hidden group hover:shadow-2xl transition-all duration-300 border border-purple-900/40">
+            {/* Ambient Purple Glow */}
+            <div className="absolute -right-10 -bottom-10 w-72 h-72 bg-purple-600/30 rounded-full blur-3xl pointer-events-none transition-transform duration-500 group-hover:scale-125" />
+            <div className="absolute -left-10 -top-10 w-48 h-48 bg-cyan-500/10 rounded-full blur-2xl pointer-events-none" />
 
-                {/* Card Title */}
-                <h3 className="text-xl sm:text-[22px] font-black text-[#2B005E] mb-3.5">
-                  {item.title}
-                </h3>
-
-                {/* Card Description */}
-                <p className="text-slate-600 text-sm sm:text-[14px] leading-relaxed font-normal mb-8">
-                  {item.description}
-                </p>
+            <div className="relative z-10 max-w-lg">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-semibold text-purple-200 mb-6 backdrop-blur-sm border border-white/10">
+                <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+                Core Agency
               </div>
+              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black mb-3 text-white tracking-tight">
+                Full-Stack Digital Marketing &amp; Designing
+              </h3>
+              <p className="text-purple-100/90 text-sm sm:text-base leading-relaxed font-normal">
+                Strategic digital marketing, brand design, visual production, and business growth consulting curated to scale revenue.
+              </p>
+            </div>
 
-              {/* Action Button */}
-              <a
-                href={item.buttonLink}
-                className="inline-block px-7 py-2.5 rounded-full border-2 border-[#2B005E] text-[#2B005E] text-xs font-black uppercase tracking-wider transition-all duration-300 hover:bg-[#2B005E] hover:text-white hover:shadow-md active:scale-95"
+            <div className="relative z-10 mt-8 pt-6 border-t border-purple-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <span className="text-xs sm:text-sm text-purple-200/80 font-medium">
+                Strategy • SEO • Visual Content • Consulting
+              </span>
+              <Link
+                href="#services"
+                className="inline-flex items-center justify-center gap-2 px-7 py-2.5 rounded-full bg-white text-[#2B005E] font-bold text-xs hover:bg-slate-100 transition-all duration-300 shadow-md active:scale-95 whitespace-nowrap self-start sm:self-auto"
               >
-                {item.buttonText}
+                KNOW MORE
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Card 2: Zensos (Span 1) */}
+          <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+            <div>
+              <div className="h-12 flex items-center justify-start mb-3">
+                <Image
+                  src="/images/zensos-logo.png"
+                  alt="Zensos"
+                  width={180}
+                  height={50}
+                  className="h-9 w-auto object-contain object-left transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
+              <span className="text-xs font-black uppercase text-slate-400 tracking-wider">
+                E-Commerce Engine
+              </span>
+              <p className="text-slate-600 text-xs sm:text-sm mt-3 leading-relaxed">
+                Plug-and-play e-commerce platform. Start your online store in less than 10 minutes with zero commission.
+              </p>
+            </div>
+            <div className="mt-8">
+              <Link
+                href="#zensos"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full bg-[#FF6B00] text-white font-bold text-xs hover:opacity-90 transition-all shadow-md active:scale-95"
+              >
+                TRY IT FOR FREE!
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Card 3: Connect Inside Out (Span 1) */}
+          <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+            <div>
+              <span className="text-xs font-black uppercase text-purple-600 tracking-wider">
+                Talk Show &amp; Branding
+              </span>
+              <div className="h-14 flex items-center justify-start my-2">
+                <Image
+                  src="/images/connect-logo.png"
+                  alt="Connect Inside Out"
+                  width={200}
+                  height={55}
+                  className="h-10 w-auto object-contain object-left transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
+              <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                A media vertical featuring curated conversations with founders and creators to build clarity and trust.
+              </p>
+            </div>
+            <div className="mt-8">
+              <a
+                href="https://youtube.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full border-2 border-[#2B005E] text-[#2B005E] font-bold text-xs hover:bg-[#2B005E] hover:text-white transition-all shadow-sm active:scale-95"
+              >
+                WATCH ON YOUTUBE
+                <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
-          ))}
-        </div>
+          </div>
 
+          {/* Card 4: Sportnode Events (Span 2) */}
+          <div className="md:col-span-2 bg-white rounded-3xl p-8 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 border border-slate-200 shadow-md hover:shadow-xl transition-all duration-300 group">
+            <div className="max-w-md">
+              <div className="flex items-center gap-2 mb-3">
+                <span className="px-3 py-1 rounded-full bg-lime-100 text-lime-800 font-black text-xs tracking-wider uppercase border border-lime-200">
+                  EVENT MARKETING
+                </span>
+              </div>
+              <div className="h-14 flex items-center justify-start my-2">
+                <Image
+                  src="/images/Sport-Node-Logo-04-2048x632.png"
+                  alt="Sportnode Events"
+                  width={280}
+                  height={86}
+                  className="h-12 sm:h-14 w-auto object-contain object-left transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
+              <p className="text-slate-600 text-xs sm:text-sm mt-2 leading-relaxed">
+                Collaborated initiatives for brand activation, event sponsorships, and experiential marketing.
+              </p>
+            </div>
+            <Link
+              href="#events"
+              className="px-7 py-3 rounded-full bg-[#2B005E] hover:bg-purple-900 text-white font-bold text-xs whitespace-nowrap transition-all duration-300 active:scale-95 shadow-md"
+            >
+              KNOW MORE →
+            </Link>
+          </div>
+
+        </div>
       </div>
     </section>
   );
