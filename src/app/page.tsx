@@ -3,7 +3,7 @@ import { Hero } from "@/components/Hero";
 import { TrustedBy } from "@/components/TrustedBy";
 import { BusinessVerticals } from "@/components/BusinessVerticals";
 import { Services } from "@/components/Services";
-import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { ZensosSection } from "@/components/ZensosSection";
 
 export default function Home() {
   return (
@@ -13,7 +13,7 @@ export default function Home() {
       <TrustedBy />
       <BusinessVerticals />
       <Services />
-      <WhatsAppButton phoneNumber="919986703161" />
+      <ZensosSection />
     </>
   );
 }

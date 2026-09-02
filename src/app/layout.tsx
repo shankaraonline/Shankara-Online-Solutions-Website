@@ -33,7 +33,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={plusJakartaSans.variable}>
+    <html lang="en" className={plusJakartaSans.variable} suppressHydrationWarning>
       <body className="bg-[#26014e] text-white selection:bg-purple-500 selection:text-white antialiased overflow-x-hidden min-h-screen flex flex-col justify-between">
         {children}
       </body>
