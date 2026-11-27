@@ -1,10 +1,15 @@
 import React from "react";
-import { WaveBackground } from "./WaveBackground";
+import dynamic from "next/dynamic";
 import { StatsGrid } from "./StatsGrid";
+
+const WaveBackground = dynamic(
+  () => import("./WaveBackground").then((mod) => mod.WaveBackground),
+  { ssr: false }
+);
 
 export const Hero: React.FC = () => {
   return (
-    <main className="relative flex-grow flex items-center overflow-hidden py-16 lg:py-24 min-h-[calc(100vh-84px)] bg-gradient-to-b from-[#2e0161] via-[#24004d] to-[#15002e]">
+    <section id="hero" className="relative flex-grow flex items-center overflow-hidden py-16 lg:py-24 min-h-[calc(100vh-84px)] bg-gradient-to-b from-[#2e0161] via-[#24004d] to-[#15002e]">
       {/* Interactive Three.js animated wave & particles */}
       <WaveBackground />
 
@@ -24,12 +29,18 @@ export const Hero: React.FC = () => {
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
-              <button className="px-9 py-3.5 rounded-full bg-white text-[#2B005E] font-extrabold text-xs sm:text-sm tracking-wider uppercase shadow-xl hover:bg-slate-100 hover:scale-105 active:scale-95 transition-all">
+              <a
+                href="#verticals"
+                className="px-9 py-3.5 rounded-full bg-white text-[#2B005E] font-extrabold text-xs sm:text-sm tracking-wider uppercase shadow-xl hover:bg-slate-100 hover:scale-105 active:scale-95 transition-all inline-block"
+              >
                 Businesses
-              </button>
-              <button className="px-9 py-3.5 rounded-full bg-white text-[#2B005E] font-extrabold text-xs sm:text-sm tracking-wider uppercase shadow-xl hover:bg-slate-100 hover:scale-105 active:scale-95 transition-all">
+              </a>
+              <a
+                href="#services"
+                className="px-9 py-3.5 rounded-full bg-white text-[#2B005E] font-extrabold text-xs sm:text-sm tracking-wider uppercase shadow-xl hover:bg-slate-100 hover:scale-105 active:scale-95 transition-all inline-block"
+              >
                 Services
-              </button>
+              </a>
             </div>
           </div>
 
@@ -37,6 +48,6 @@ export const Hero: React.FC = () => {
           <StatsGrid />
         </div>
       </div>
-    </main>
+    </section>
   );
 };

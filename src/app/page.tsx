@@ -1,20 +1,27 @@
-import { Navbar } from "@/components/Navbar";
-import { Hero } from "@/components/Hero";
-import { TrustedBy } from "@/components/TrustedBy";
-import { BusinessVerticals } from "@/components/BusinessVerticals";
-import { Services } from "@/components/Services";
-import { ZensosSection } from "@/components/ZensosSection";
+import {
+  Hero,
+  TrustedBy,
+  BusinessVerticals,
+  ServicesSection,
+  CorePillarsSection,
+  ZensosSection,
+  ConnectInsideOutSection,
+  PortfolioSection,
+  CtaSection,
+} from "@/components/home";
 
 export default function Home() {
   return (
     <>
-      <Navbar />
       <Hero />
       <TrustedBy />
       <BusinessVerticals />
-      <Services />
+      <ServicesSection />
+      <CorePillarsSection />
       <ZensosSection />
+      <ConnectInsideOutSection />
+      <PortfolioSection />
+      <CtaSection />
     </>
   );
 }
-

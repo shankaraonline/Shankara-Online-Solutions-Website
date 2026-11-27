@@ -10,6 +10,17 @@ export const VerticalsCanvas: React.FC = () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
+    // Check WebGL availability before creating context
+    const testCanvas = document.createElement("canvas");
+    const gl =
+      testCanvas.getContext("webgl2") || testCanvas.getContext("webgl");
+    if (!gl) {
+      console.warn("VerticalsCanvas: WebGL not available, skipping render.");
+      return;
+    }
+    const loseExt = gl.getExtension("WEBGL_lose_context");
+    if (loseExt) loseExt.loseContext();
+
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(
       45,
@@ -19,12 +30,18 @@ export const VerticalsCanvas: React.FC = () => {
     );
     camera.position.set(0, 0, 10);
 
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: true,
-      powerPreference: "high-performance",
-    });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: true,
+        powerPreference: "high-performance",
+      });
+    } catch (e) {
+      console.warn("VerticalsCanvas: Failed to create WebGL renderer.", e);
+      return;
+    }
 
     const updateSize = () => {
       const width = canvas.parentElement?.clientWidth || window.innerWidth;

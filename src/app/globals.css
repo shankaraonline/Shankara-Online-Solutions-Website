@@ -8,6 +8,11 @@
   --background-end-rgb: 21, 0, 46;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
 body {
   color: rgb(var(--foreground-rgb));
   background-color: #26014e;
@@ -27,4 +32,23 @@ body {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #6b21a8;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 45s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
 }

@@ -10,6 +10,18 @@ export const WaveBackground: React.FC = () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
+    // Check WebGL availability before creating context
+    const testCanvas = document.createElement("canvas");
+    const gl =
+      testCanvas.getContext("webgl2") || testCanvas.getContext("webgl");
+    if (!gl) {
+      console.warn("WaveBackground: WebGL not available, skipping render.");
+      return;
+    }
+    // Immediately release the test context
+    const loseExt = gl.getExtension("WEBGL_lose_context");
+    if (loseExt) loseExt.loseContext();
+
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(
       50,
@@ -19,12 +31,18 @@ export const WaveBackground: React.FC = () => {
     );
     camera.position.set(0, 0, 8.5);
 
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: true,
-      powerPreference: "high-performance",
-    });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: true,
+        powerPreference: "high-performance",
+      });
+    } catch (e) {
+      console.warn("WaveBackground: Failed to create WebGL renderer.", e);
+      return;
+    }
 
     const updateSize = () => {
       const width = canvas.parentElement?.clientWidth || window.innerWidth;

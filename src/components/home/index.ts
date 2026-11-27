@@ -1,0 +1,12 @@
+export { Hero } from "./Hero";
+export { TrustedBy } from "./TrustedBy";
+export { BusinessVerticals } from "./BusinessVerticals";
+export { ServicesSection } from "./ServicesSection";
+export { CorePillarsSection } from "./CorePillarsSection";
+export { ZensosSection } from "./ZensosSection";
+export { ConnectInsideOutSection } from "./ConnectInsideOutSection";
+export { PortfolioSection } from "./PortfolioSection";
+export { CtaSection } from "./CtaSection";
+export { StatsGrid } from "./StatsGrid";
+export { WaveBackground } from "./WaveBackground";
+export { VerticalsCanvas } from "./VerticalsCanvas";

@@ -14,7 +14,7 @@ const VerticalsCanvas = dynamic(
 
 export const BusinessVerticals: React.FC = () => {
   return (
-    <section className="relative w-full py-20 lg:py-28 bg-[#F8F7FA] overflow-hidden">
+    <section id="verticals" className="relative w-full py-[60px] bg-[#F8F7FA] overflow-hidden">
       {/* 3D Ambient Constellation Canvas with Dynamic Nodes & Crystals */}
       <VerticalsCanvas />
 
@@ -118,14 +118,21 @@ export const BusinessVerticals: React.FC = () => {
                 A media vertical featuring curated conversations with founders and creators to build clarity and trust.
               </p>
             </div>
-            <div className="mt-8">
+            <div className="mt-8 flex gap-2">
               <a
-                href="https://youtube.com"
+                href="#connect"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 py-3 rounded-full bg-[#2B005E] text-white font-bold text-xs hover:bg-purple-900 transition-all shadow-sm active:scale-95"
+              >
+                LEARN MORE
+                <ArrowRight className="w-3 h-3" />
+              </a>
+              <a
+                href="https://www.youtube.com/@ConnectInsideOut"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full border-2 border-[#2B005E] text-[#2B005E] font-bold text-xs hover:bg-[#2B005E] hover:text-white transition-all shadow-sm active:scale-95"
+                className="inline-flex items-center justify-center p-3 rounded-full border-2 border-red-600 text-red-600 hover:bg-red-600 hover:text-white transition-all shadow-sm active:scale-95"
+                title="Watch on YouTube"
               >
-                WATCH ON YOUTUBE
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
@@ -152,12 +159,12 @@ export const BusinessVerticals: React.FC = () => {
                 Collaborated initiatives for brand activation, event sponsorships, and experiential marketing.
               </p>
             </div>
-            <Link
-              href="#events"
+            <a
+              href="#contact"
               className="px-7 py-3 rounded-full bg-[#2B005E] hover:bg-purple-900 text-white font-bold text-xs whitespace-nowrap transition-all duration-300 active:scale-95 shadow-md"
             >
               KNOW MORE →
-            </Link>
+            </a>
           </div>
 
         </div>
