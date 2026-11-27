@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, MessageCircle, Sparkles } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 
 export const CtaSection: React.FC = () => {
   return (
@@ -40,16 +40,6 @@ export const CtaSection: React.FC = () => {
                 Connect With Us
                 <ArrowRight className="w-4 h-4" />
               </Link>
-
-              <a
-                href="https://wa.me/919986703161?text=Hi%20Shankara%20Online%2C%20I%20would%20like%20to%20discuss%20a%20project."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-xl hover:scale-105 active:scale-95 transition-all"
-              >
-                <MessageCircle className="w-4 h-4" />
-                Chat On WhatsApp
-              </a>
             </div>
           </div>
         </div>

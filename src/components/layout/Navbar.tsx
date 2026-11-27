@@ -141,12 +141,12 @@ export const Navbar: React.FC = () => {
             Blogs
           </Link>
 
-          <a
-            href="/#about"
+          <Link
+            href="/about"
             className="hover:text-[#2B005E] transition-colors"
           >
             About Us
-          </a>
+          </Link>
 
           <Link
             href="/contact"
@@ -248,13 +248,13 @@ export const Navbar: React.FC = () => {
             Blogs
           </Link>
 
-          <a
-            href="/#about"
+          <Link
+            href="/about"
             onClick={handleLinkClick}
             className="block py-3 text-slate-700 hover:text-[#2B005E] font-medium border-b border-slate-50"
           >
             About Us
-          </a>
+          </Link>
 
           <Link
             href="/contact"
